@@ -1,0 +1,10 @@
+services:
+  exceptional:
+    container_name: heapMaster
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - 2004:1337
+    restart:
+      always

